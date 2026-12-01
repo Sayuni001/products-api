@@ -11,18 +11,23 @@ import org.springframework.web.bind.annotation.GetMapping;
 import java.util.List;
 
 @RestController
+
 public class ProductController {
     // Spring creates the ProductService and hands it over.
-    @Autowired
-    private ProductService productService;
+
+    private final ProductService productService;
+
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
 
     @GetMapping("/products")
     public List<Product> getAllProducts() {
-        return productService.getAllProducts();
+        return productService.findAll();
     }
     @GetMapping("/products/{id}")
     public Product getProductById(@PathVariable Long id) {
-        return productService.getProductById(id).orElse(null);
+        return productService.findById(id);
     }
     @PostMapping("/products")
     public Product addProduct(@RequestBody DigitalProduct product) {
